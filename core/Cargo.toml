@@ -1,0 +1,12 @@
+[package]
+name = "link-core"
+version = "0.1.0"
+edition = "2021"
+description = "Memrium Link core: identity, pairing, an encrypted multiplexed session and the file service. No UI, no OS calls."
+
+[dependencies]
+# Noise handshake (pure Rust resolver, builds for Android too)
+snow = "0.10"
+serde = { version = "1", features = ["derive"] }
+postcard = { version = "1", default-features = false, features = ["use-std"] }
+getrandom = "0.3"

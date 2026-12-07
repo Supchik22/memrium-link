@@ -1,0 +1,22 @@
+[package]
+name = "memrium-link"
+version = "0.1.0"
+edition = "2021"
+description = "The desktop side of Memrium Link: pairs phones, keeps the connections and mounts their files."
+
+[[bin]]
+name = "memrium_link"
+path = "src/main.rs"
+
+[dependencies]
+link-core = { path = "../core" }
+# Memrium Web's records and the folder shared with the browser (see ../../web/WEB.md)
+memrium-web-core = { git = "https://github.com/Supchik22/memrium-web" }
+# mounts through the system's fusermount3; no libfuse needed to build
+fuser = { version = "0.15", default-features = false }
+libc = "0.2"
+# the desktop's notification service
+zbus = "5"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+qrcodegen = "1.8"
