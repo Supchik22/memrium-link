@@ -12,6 +12,7 @@
 mod appmenu;
 mod hands;
 mod mic;
+mod music;
 mod notices;
 mod remotefs;
 mod rules;
@@ -170,6 +171,10 @@ fn connected(base: &Path, mounts: &Mounts, session: Session) -> Result<()> {
         }
         pinger.close();
     });
+    {
+        let session = session.clone();
+        thread::spawn(move || music::follow(&session));
+    }
     if peer.hello.services.iter().any(|s| s == "apps") {
         let session = session.clone();
         thread::spawn(move || match appmenu::publish(&session) {
