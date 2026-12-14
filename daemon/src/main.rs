@@ -13,6 +13,7 @@ mod appmenu;
 mod hands;
 mod mic;
 mod music;
+mod codes;
 mod notices;
 mod remotefs;
 mod rules;

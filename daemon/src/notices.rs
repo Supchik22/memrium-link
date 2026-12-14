@@ -2,6 +2,7 @@
 //! stays until the phone's own notification goes, and has the phone's buttons (the sound of a call stays on the phone).
 //! Nothing of them is written to disk or to the log here.
 
+use crate::codes;
 use std::{
     collections::HashMap,
     process::{Command, Stdio},
@@ -164,6 +165,8 @@ fn wanted(n: &Notice) -> bool {
 pub fn follow(session: &Session) -> Result<()> {
     let Some(desktop) = desktop() else { return Ok(()) };
     let mut calls: Vec<String> = Vec::new();
+    // a notification is posted again as it changes: a code is handed on once
+    let mut handed = String::new();
     let ended = notices::watch(session, |event| match event {
         // switched off, or the same program on this computer is already telling about it
         NoticeEvent::Posted(n) if !wanted(&n) => {
@@ -171,6 +174,10 @@ pub fn follow(session: &Session) -> Result<()> {
             close(desktop, &n.key);
         }
         NoticeEvent::Posted(n) => {
+            if let Some(code) = codes::find(&format!("{}\n{}", n.title, n.text)).filter(|c| *c != handed) {
+                codes::hand_over(&code, if n.title.is_empty() { &n.app } else { &n.title });
+                handed = code;
+            }
             if n.call && !calls.contains(&n.key) {
                 calls.push(n.key.clone());
             }
