@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="icon-dark.png">
+    <img src="icon.png" width="128" height="128" alt="Memrium Link">
+  </picture>
+</p>
+
 # Memrium Link
 
 A local ecosystem of the phone and the computer: pairing, the phone's files mounted on the desktop, notifications, clipboard, screen and sound. `core/` is the protocol (also built into the phone app, [memrium-mobile](https://github.com/Supchik22/memrium-mobile)), `daemon/` the desktop side. See [LINK.md](LINK.md).
