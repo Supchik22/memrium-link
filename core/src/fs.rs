@@ -13,6 +13,7 @@ use std::{
 use crate::{
     apps::AppsProvider,
     notices::NoticeProvider,
+    location::LocationProvider,
     web::WebProvider,
     proto::{Entry, EntryKind, FsChange, FsError, FsRequest, FsResponse, Request, Response},
     wire::{read_msg, write_msg},
@@ -289,6 +290,7 @@ pub struct Services {
     pub apps: Option<Arc<dyn AppsProvider>>,
     pub notices: Option<Arc<dyn NoticeProvider>>,
     pub web: Option<Arc<dyn WebProvider>>,
+    pub location: Option<Arc<dyn LocationProvider>>,
 }
 
 pub fn serve_all(session: &Session, services: Services) {
@@ -310,6 +312,10 @@ pub fn serve_all(session: &Session, services: Services) {
                 },
                 Request::Web(request) => match &services.web {
                     Some(p) => return crate::web::serve(&**p, request, &mut stream),
+                    None => Response::Unsupported,
+                },
+                Request::Location(request) => match &services.location {
+                    Some(p) => return crate::location::serve(&**p, request, &mut stream),
                     None => Response::Unsupported,
                 },
             };

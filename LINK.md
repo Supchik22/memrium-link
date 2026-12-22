@@ -46,6 +46,7 @@ First visible result: in Files a phone appears as a device in the sidebar, with 
 | `share` | "send file/link to device", with the receiver's share sheet / Files inbox |
 | `notify` | phone notifications mirrored on the desktop (needs the notification-listener permission) |
 | `web` | Memrium Web's sync: bookmarks, history, open tabs, "send this page" (written 2026-12-05, `web/WEB.md`) |
+| `location` | the phone's GPS position for the computer's Maps; off until the owner's switch "Share my location" (needs the location permission); the phone sends a `Report`: its satellite fix, its Wi-Fi/towers fix, the sky (satellites seen/used, C/N0) and the clock offset, each apart, so Maps can refuse jammed or faked satellites; the daemon writes them to `$XDG_RUNTIME_DIR/memrium-link/location.json` (0600, removed when the phone goes), nothing is stored (written 2026-12-21, not tried with a real phone) |
 | `media` | play/pause/volume of the phone's player from the desktop, and the other way |
 | later | camera as a Blink source, screen mirror, input, calls |
 

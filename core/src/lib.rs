@@ -7,6 +7,7 @@ pub mod apps;
 pub mod discover;
 pub mod fs;
 pub mod hex;
+pub mod location;
 mod identity;
 mod invite;
 pub mod notices;

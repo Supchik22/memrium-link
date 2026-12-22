@@ -21,6 +21,7 @@ mod screen;
 mod sound;
 mod tray;
 mod twins;
+mod location;
 mod web;
 
 use std::{
@@ -199,6 +200,16 @@ fn connected(base: &Path, mounts: &Mounts, session: Session) -> Result<()> {
             if let Err(e) = web::data_dir().and_then(|dir| web::follow(&session, &dir, web::tell)) {
                 if !session.is_closed() {
                     eprintln!("the phone's browser: {e}");
+                }
+            }
+        });
+    }
+    if peer.hello.services.iter().any(|s| s == "location") {
+        let session = session.clone();
+        thread::spawn(move || {
+            if let Err(e) = location::follow(&session) {
+                if !session.is_closed() {
+                    eprintln!("the phone's location: {e}");
                 }
             }
         });

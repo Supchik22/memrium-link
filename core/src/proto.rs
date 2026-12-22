@@ -183,12 +183,70 @@ pub enum WebResponse {
     Off,
 }
 
+/// Where the device is.
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq)]
+pub struct Fix {
+    pub lat: f64,
+    pub lon: f64,
+    /// radius of the doubt, metres
+    pub acc: f64,
+    /// seconds since the epoch, by the device's clock
+    pub at: u64,
+}
+
+/// What the satellite receiver hears, for telling jamming and spoofing: jamming drowns the signals (few satellites,
+/// weak), spoofing makes them all alike and strong, and often shifts the time.
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq)]
+pub struct Sky {
+    /// satellites heard
+    pub seen: u16,
+    /// satellites used in the fix
+    pub used: u16,
+    /// mean carrier-to-noise density of the used ones, dB-Hz (open sky ~35-45, jammed < 20)
+    pub cn0: f32,
+    /// how much they differ (standard deviation, dB): real skies 3-8, one fake transmitter ~1
+    pub spread: f32,
+}
+
+/// Everything the device knows about where it is, each source apart, so the receiver can judge them.
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq)]
+pub struct Report {
+    /// from the satellites
+    pub gnss: Option<Fix>,
+    /// from Wi-Fi networks and cell towers (does not depend on the satellites)
+    pub network: Option<Fix>,
+    pub sky: Option<Sky>,
+    /// the satellite fix's time minus the device's network clock, seconds (spoofers often shift it)
+    pub skew: Option<f32>,
+}
+
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq)]
+pub enum LocationEvent {
+    Fix(Fix),
+    Alive,
+    /// (newer devices) each source apart
+    Report(Report),
+}
+
+#[derive(Serialize, Deserialize, Debug)]
+pub enum LocationRequest {
+    Watch,
+}
+
+#[derive(Serialize, Deserialize, Debug)]
+pub enum LocationResponse {
+    Event(LocationEvent),
+    /// The device's owner has sharing the location switched off.
+    Off,
+}
+
 #[derive(Serialize, Deserialize, Debug)]
 pub enum Request {
     Fs(FsRequest),
     Apps(AppsRequest),
     Notices(NoticeRequest),
     Web(WebRequest),
+    Location(LocationRequest),
 }
 
 #[derive(Serialize, Deserialize, Debug)]
@@ -200,4 +258,5 @@ pub enum Response {
     Notice(NoticeEvent),
     Pressed(bool),
     Web(WebResponse),
+    Location(LocationResponse),
 }

@@ -21,3 +21,6 @@ zbus = "5"
 serde = { version = "1", features = ["derive"] }
 toml = "0.8"
 qrcodegen = "1.8"
+
+[dev-dependencies]
+serde_json = "1"
